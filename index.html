@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evolutions-Institut</title>
+<link rel="stylesheet" href="core.css">
+<style>.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.plan a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--d);border-radius:14px;padding:12px 14px;box-shadow:3px 4px 0 rgba(13,92,107,.15)}.plan b.n{font-family:"Gochi Hand",cursive;font-size:26px;color:var(--d);font-weight:400}.pg{height:10px;border:2px solid var(--d);border-radius:6px;overflow:hidden;margin-top:8px}.pg i{display:block;height:100%;background:var(--g)}</style>
+</head>
+<body>
+<main>
+<section class="card hero"><div><span class="chip">Biologie Q2 · Grundkurs · 8 Doppel- und 8 Einzelstunden</span> <span class="chip" style="background:var(--g)">Praktikumsleitung: Sz</span>
+<h1>Institut für Evolutionsforschung</h1><p>Willkommen zum Praktikum. In jedem Labor erwarten dich ein Auftrag, ein Erklärfilm, ein Experiment, Material und ein Checkpoint. Am Ende schreibst du einen kurzen Laborbericht.</p>
+<p><b>So läuft es:</b> Für jede bestandene Etappe gibt es eine <b>Laborfreigabe</b> (gelber Punkt oben rechts). Dein <b>Lernheft</b> füllst du parallel aus, achte auf den Stift ✎. Deinen Fortschritt findest du unter <a href="stand.html"><b>Mein Stand</b></a>.</p></div><svg id="hero" viewBox="0 0 560 330" role="img" aria-label="Insellandschaft mit Finken, Käfer, Falter und Eidechse"></svg></section>
+<section class="card" id="anm" hidden><h2>Anmeldung am Empfang</h2><p>Wie heißt du im Praktikum? Nimm den Namen oder das Kürzel, das im Kurs vereinbart ist.</p><div class="row"><input type="text" id="nm" style="width:240px" maxlength="40" autocomplete="off" aria-label="Name oder Kürzel"><button class="pri" id="nmB">Praktikum beginnen</button></div><p style="font-size:14px">Dein Arbeitsstand bleibt auf diesem Gerät, bis du ihn selbst weitergibst. Du arbeitest auch zu Hause? Unter „Mein Stand“ nimmst du ihn auf ein anderes Gerät mit.</p></section>
+<section class="card"><h2><span class="badge">0</span>Empfang: Was weißt du schon?</h2><p>Ein kurzer Check deines Vorwissens. Er wird nicht bewertet.</p><div id="quizV"></div><h3>Wie lange ist das her?</h3><p>Ordne die Ereignisse vom ältesten zum jüngsten.</p><div id="zeit"></div><h3>Deine erste Erklärung</h3><p>Warum können Geparde so schnell laufen? Schreibe ohne nachzusehen, was du jetzt denkst (mindestens ein Satz). In Labor 2 vergleichst du.</p><textarea id="vor" aria-label="Erste Erklärung" maxlength="600" style="min-height:80px"></textarea><div class="row"><button class="pri" id="vorB">Speichern</button><span class="fb ok" id="vorF" aria-live="polite"></span></div><div class="heft">✎ <b>Lernheft 0:</b> Notiere drei Fragen, die du zur Evolution hast.</div><div id="result"></div></section>
+<section class="card"><h2>Institutsplan</h2><p>Empfohlene Reihenfolge: von 1 nach 12. Labor 13 ist freiwillig.</p><div class="plan" id="plan"></div></section>
+<section class="card"><h2>Stichproben</h2><p>Viermal im Halbjahr gibt es im Unterricht eine kurze Stichprobe. Das Codewort bekommst du von deiner Lehrkraft.</p><div class="row" id="spL"></div><a href="stichprobe.html"><b>Zur Stichprobe</b></a></section>
+<div id="foot"></div>
+</main>
+<script src="core.js"></script>
+<script>
+const S=Lab.init(0,"Empfang",["V","Z","E"]);document.querySelector("header a").remove();$("logo").textContent="Institut für Evolutionsforschung · Kurs Sz";
+$("foot").innerHTML=FOOT("Inhalte nach Natura Biologie Oberstufe, Gesamtband NRW (Ernst Klett Verlag), Kap. 8, S. 428–513, und Kernlehrplan Biologie Sekundarstufe II NRW (2022), Grundkurs.");
+{const g=$("hero");land(g);tree(g,70,175,1.6);bird(g,190,120,1,"#8a6d4b",16,10);bird(g,330,95,1.1,"#3f3a36",20,20,-1);moth(g,455,150,1.3,"hell",15);moth(g,505,205,1.2,"dunkel",-15);beetle(g,180,265,1.4,"#C8453B",6,-20);beetle(g,250,280,1.2,"#2a2a2a",4,15);lizard(g,410,275,1.3);flower(g,310,215,1.1)}
+const QV=[Q("v1","Was bedeutet „Evolution“ in der Biologie?",["die erbliche Veränderung von Populationen über Generationen","die Entwicklung eines Lebewesens vom Ei bis zum erwachsenen Tier","die Anpassung eines Tieres an seine Umwelt während des Lebens"],"Es geht nicht um ein einzelnes Lebewesen.","Labor 2, Selektion"),
+Q("v2","Wovon hängt es nach Darwin ab, welche Merkmale häufiger werden?",["davon, welche Individuen mehr Nachkommen haben","davon, welche Merkmale am meisten benutzt werden","davon, welche Merkmale die Art gerade braucht"],"Natürliche Selektion.","Labor 2, Selektion"),
+Q("v3","Was ist ein Allel?",["eine Variante eines Gens","ein Teil eines Chromosoms ohne Funktion","ein anderes Wort für Merkmal"],"Beispiel: Blutgruppen A, B und 0.","Labor 1, Variabilität"),
+Q("v4","Wie sind Mensch und Schimpanse verwandt?",["Sie haben gemeinsame Vorfahren.","Der Mensch stammt vom heutigen Schimpansen ab.","Sie sind nicht miteinander verwandt."],"Stell dir eine Verzweigung vor.","Labor 9, Stammbäume")];
+orderTask("zeit",["erste einzellige Lebewesen","erste Wirbeltiere","Aussterben der großen Dinosaurier","erste Menschen der Art Homo sapiens"],"zeit",()=>refresh(),"Die Dinosaurier starben vor rund 66 Millionen Jahren aus.");
+function plan(){const m=Store.get("sum",{}),I={1:"Mutation, Rekombination, Modifikation",2:"Geparden-Simulation, Selektionstypen",3:"Industriemelanismus, Kettlewells Versuche",4:"Flaschenhals und Gründereffekt",5:"Kosten-Nutzen, sexuelle Selektion",6:"Fledermaus und Falter, Passionsblume",7:"Artbegriffe, Isolation",8:"Darwinfinken, ökologische Nischen",9:"Homologie, Kladogramm",10:"DNA-Vergleich, molekulare Uhr, Genfamilien",11:"Wissenschaft, Glaube, Fehlerfallen",12:"Ich-kann-Liste, Abi-Training",13:"Neandertaler (freiwillig)"};
+ $("plan").innerHTML=LABS.filter(l=>l[0]).map(l=>{const p=(m[l[0]]||[0])[0];return `<a href="lab${l[0]}.html"><b class="n">Labor ${l[0]}</b> <span class="chip">${p} / ${l[2]} Freigaben</span><br><b>${l[1]}</b><br><span style="font-size:15px">${I[l[0]]}</span><div class="pg"><i style="width:${p/l[2]*100}%"></i></div></a>`}).join("");
+ const sp=Store.get("sp",{});$("spL").innerHTML=[["A","Labore 1–3"],["B","Labore 4–6"],["C","Labore 7–9"],["D","Labore 10–11"]].map(a=>"<span class='chip'>"+(sp[a[0]]&&sp[a[0]].end?"✓ ":"")+a[0]+" · "+a[1]+"</span>").join("")}
+function refresh(){Lab.stamp([Lab.qok(QV),!!S.zeit,!!S.vor]);Lab.result("result",QV,false);plan()}
+$("vor").value=S.vor||"";$("vorB").onclick=()=>{const v=$("vor").value.trim();if(v.length<20){$("vorF").textContent="Schreibe mindestens einen ganzen Satz.";return}S.vor=v;Lab.save();$("vorF").textContent="Gespeichert.";refresh()};
+const me=Store.me();$("anm").hidden=!!me.name;$("nmB").onclick=()=>{const v=$("nm").value.trim();if(!v)return;const m=Store.me();m.name=v;Store.set("me",m);$("anm").hidden=true};
+quiz("quizV",QV,refresh);refresh();addEventListener("pageshow",plan);
+</script>
+</body>
+</html>

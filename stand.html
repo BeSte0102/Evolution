@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evolutions-Institut · Mein Stand</title>
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<main>
+<section class="card"><h1>Mein Stand</h1><div class="row"><label><b>Name oder Kürzel:</b> <input type="text" id="nm" maxlength="40" style="width:240px" autocomplete="off"></label><button id="nmB">speichern</button><span class="fb ok" id="nmF"></span></div><div id="tab"></div><div id="weak"></div></section>
+<section class="card"><h2>Arbeitsstand abgeben oder mitnehmen</h2><p>Die Datei enthält deinen ganzen Fortschritt. <b>Abgeben:</b> Schicke sie deiner Lehrkraft auf dem vereinbarten Weg. <b>Mitnehmen:</b> Öffne sie zu Hause auf dieser Seite, dann arbeitest du dort weiter.</p><div class="row"><button class="pri" id="dl">Datei speichern</button><button id="cp">Als Code kopieren</button></div><div class="fb" id="cpF" aria-live="polite"></div>
+<h3>Arbeitsstand laden</h3><div class="row"><input type="file" id="up" accept=".txt,text/plain" aria-label="Arbeitsstand-Datei"></div><textarea id="tx" style="min-height:70px" placeholder="oder Code hier einfügen" aria-label="Code"></textarea><div class="row"><button id="txB">Code laden</button></div><div class="fb" id="upF" aria-live="polite"></div><div class="tip">Vorhandene Ergebnisse werden nicht gelöscht. Pro Labor zählt der jüngere Stand.</div></section>
+<section class="card"><h2>Was gespeichert wird</h2><p>Name oder Kürzel, Freigaben, Antworten und Zahl der Versuche, deine Laborberichte, Stichproben, Bearbeitungstage und ungefähre aktive Zeit. Alles liegt nur in diesem Browser. Deine Lehrkraft sieht es erst, wenn du die Datei oder den Code weitergibst. Löschst du die Browserdaten, ist der Stand weg: Speichere deshalb nach jeder Sitzung die Datei.</p></section>
+<div id="foot"></div>
+</main>
+<script src="core.js"></script>
+<script>
+document.body.prepend(h("header",{},null,'<a href="index.html">← Institut</a><div class="logo">Mein Stand</div>'));$("foot").innerHTML=FOOT("");
+const min=s=>s?Math.max(1,Math.round(s/60))+" min":"–";
+function show(){const a=Store.all();$("nm").value=a.me.name;$("tab").innerHTML="<table><tr><th style='text-align:left'>Labor</th><th>Freigaben</th><th>im ersten Versuch</th><th>Bericht</th><th>aktive Zeit</th></tr>"+LABS.map(l=>{const s=a.labs[l[0]]||{},q=Object.values(s.quiz||{}).filter(x=>x.tries),p=(a.sum[l[0]]||[0])[0];return "<tr><td style='text-align:left'><a href='"+(l[0]?"lab"+l[0]:"index")+".html'>"+l[0]+" · "+l[1]+"</a></td><td>"+p+" / "+l[2]+"</td><td>"+(q.length?q.filter(x=>x.ok&&x.tries===1).length+" von "+q.length:"–")+"</td><td>"+(s.br?"✓":[0,13].includes(l[0])?"":"–")+"</td><td>"+min(s.sec)+"</td></tr>"}).join("")+"</table><p>Stichproben: "+["A","B","C","D"].map(k=>k+" "+(a.sp[k]&&a.sp[k].end?"✓":"–")).join(" · ")+"</p>"}
+$("nmB").onclick=()=>{const m=Store.me();m.name=$("nm").value.trim();Store.set("me",m);$("nmF").textContent="Gespeichert."};
+const say=(id,ok,t)=>{$(id).className="fb "+(ok?"ok":"no");$(id).textContent=t};
+const need=()=>{if(Store.me().name)return true;say("cpF",false,"Trage oben zuerst deinen Namen oder dein Kürzel ein und speichere.");return false};
+$("dl").onclick=()=>{if(!need())return;const n=Store.me().name.replace(/[äöüÄÖÜß]/g,c=>({"ä":"ae","ö":"oe","ü":"ue","Ä":"Ae","Ö":"Oe","Ü":"Ue","ß":"ss"}[c])).replace(/[^A-Za-z0-9_-]+/g,"_"),d=new Date(),f="Evolution_"+n+"_"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+".txt",u=URL.createObjectURL(new Blob([Store.code()],{type:"text/plain"})),a=h("a",{href:u,download:f},document.body);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);say("cpF",true,"Datei "+f+" gespeichert.")};
+$("cp").onclick=async()=>{if(!need())return;const c=Store.code();try{await navigator.clipboard.writeText(c);say("cpF",true,"Code kopiert ("+c.length+" Zeichen).")}catch(e){$("tx").value=c;$("tx").select();say("cpF",false,"Kopieren nicht erlaubt. Der Code steht unten im Feld, kopiere ihn dort.")}};
+const ld=t=>{const d=Store.read(t);if(!d)return say("upF",false,"Das ist kein vollständiger Arbeitsstand.");Store.load(d);show();say("upF",true,"Arbeitsstand von "+(d.me.name||"ohne Namen")+" geladen.")};
+$("txB").onclick=()=>ld($("tx").value);$("up").onchange=async e=>{const f=e.target.files[0];if(f)ld(await f.text())};show();
+</script>
+</body>
+</html>
